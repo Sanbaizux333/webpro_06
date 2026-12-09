@@ -44,7 +44,7 @@ code | text | 駅コード
 name | text | 駅の名前
 
 ### keiyo2関係
-#### ページ遷移図
+#### ページ遷移図1
 ```mermaid
 stateDiagram-v2
 [*] --> /keiyo2
@@ -53,6 +53,38 @@ stateDiagram-v2
 /public/keiyo2_add.html --> /keiyo2_add:データを入力(1)
 /keiyo2_add --> /keiyo2.ejs:データを登録し，一覧表示
 /keiyo2.ejs --> /keiyo2_detail.ejs:詳細を表示
+```
+#### ページ遷移図2
+```mermaid
+---
+    title: 削除処理・相互の遷移を追加した遷移図
+    config:
+        theme:
+        look: classic
+---
+stateDiagram-v2
+    direction LR
+    %%一覧:/keiyo2
+    %%詳細表示:/keiyo2_detail.ejs
+    %%新規登録:/keiyo2_new.html
+    %%編集:/keiyo2_edit.ejs
+
+    一覧 --> 詳細表示:/keiyo2/:number
+    一覧 --> 新規登録:/keiyo2/create
+
+    詳細表示 --> 削除処理:/keiyo2/delete/:number
+    詳細表示 --> 一覧
+    詳細表示 --> 編集:/keiyo2/edit/:number
+
+    新規登録 --> 登録処理:post /keiyo2
+    登録処理 --> 一覧:render
+    新規登録 --> 一覧
+
+    編集 --> 更新処理:post /keiyo2/update/:number
+    更新処理 --> 一覧:redirect
+    編集 --> 一覧
+
+    削除処理 --> 一覧:redirect
 ```
 #### (1)のパラメータ
 パラメータ名 | 属性 | 内容
