@@ -54,6 +54,16 @@ stateDiagram-v2
 /keiyo2_add --> /keiyo2.ejs:データを登録し，一覧表示
 /keiyo2.ejs --> /keiyo2_detail.ejs:詳細を表示
 ```
+##### (1)のパラメータ
+パラメータ名 | 属性 | 内容
+-|-|-
+id | number | データの登録番号
+code | text | 駅コード
+name | text | 駅の名前
+change | text | 駅の乗り換え線
+passengers | text | 駅の利用者数
+distance | number | 駅の東京駅からの距離
+
 #### ページ遷移図2
 ```mermaid
 ---
@@ -64,10 +74,10 @@ stateDiagram-v2
 ---
 stateDiagram-v2
     direction LR
-    %%一覧:/keiyo2
-    %%詳細表示:/keiyo2_detail.ejs
-    %%新規登録:/keiyo2_new.html
-    %%編集:/keiyo2_edit.ejs
+    一覧:一覧(1)
+    詳細表示:詳細表示(2)
+    編集:編集(2)
+    新規登録:新規登録(3)
 
     一覧 --> 詳細表示:/keiyo2/:number
     一覧 --> 新規登録:/keiyo2/create
@@ -86,10 +96,24 @@ stateDiagram-v2
 
     削除処理 --> 一覧:redirect
 ```
-#### (1)のパラメータ
+##### (1)のパラメータ
 パラメータ名 | 属性 | 内容
 -|-|-
 id | number | データの登録番号
+code | text | 駅コード
+name | text | 駅の名前
+
+##### (2)のパラメータ
+パラメータ名 | 属性 | 内容
+-|-|-
+code | text | 駅コード
+name | text | 駅の名前
+change | text | 駅の乗り換え線
+distance | number | 駅の東京駅からの距離
+
+##### (3)のパラメータ
+パラメータ名 | 属性 | 内容
+-|-|-
 code | text | 駅コード
 name | text | 駅の名前
 change | text | 駅の乗り換え線
